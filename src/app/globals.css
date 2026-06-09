@@ -3,6 +3,10 @@
 
 @source "../**/*.{ts,tsx}";
 
+:root {
+  --accent: oklch(65.5% .21 140);
+}
+
 body {
   background-color: var(--background);
 }

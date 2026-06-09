@@ -5,7 +5,6 @@ import {
   Layers,
   MapPin,
   Persons,
-  Receipt,
   Sack,
   ScalesBalanced,
   ShieldCheck,
@@ -15,7 +14,7 @@ import {
 export const KPI_STATS: readonly KpiStat[] = [
   {
     id: "alokasi",
-    label: "Alokasi pupuk bersubsidi 2026",
+    label: "Alokasi Subsidi Pupuk 2026",
     value: "9,55",
     unit: "juta ton",
     note: "Sektor pertanian (Rakortas 2 Des 2025)",
@@ -29,14 +28,7 @@ export const KPI_STATS: readonly KpiStat[] = [
     note: "Hasil pendataan eRDKK 2025",
     icon: Persons,
   },
-  {
-    id: "het",
-    label: "Penurunan HET",
-    value: "−20%",
-    note: "Berlaku sejak Oktober 2025",
-    icon: Receipt,
-  },
-  {
+{
     id: "komoditas",
     label: "Komoditas penerima",
     value: "9",

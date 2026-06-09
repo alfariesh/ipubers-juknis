@@ -8,7 +8,7 @@ import {Navbar} from "@heroui-pro/react";
 import Link from "next/link";
 import {usePathname, useRouter} from "next/navigation";
 
-import {HOME_ITEM, NAV_GROUPS, STANDALONE_ITEMS} from "../data/navigation";
+import {HOME_ITEM, NAV_GROUPS, resolveRoute, STANDALONE_ITEMS} from "../data/navigation";
 
 import {BrandMark} from "./brand-mark";
 
@@ -25,8 +25,11 @@ export function SiteHeader({onSearch}: SiteHeaderProps) {
   const pathname = usePathname() ?? "/";
   const navigate = (href: string) => router.push(href);
 
+  // Resolve the single active route (longest-prefix match) so a section index
+  // like /penyaluran isn't also marked active on every child page.
+  const activeHref = resolveRoute(pathname)?.item.href ?? null;
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+    href === "/" ? pathname === "/" : href === activeHref;
 
   const groupActive = (group: NavGroup) => group.items.some((item) => isActive(item.href));
 
@@ -54,7 +57,7 @@ export function SiteHeader({onSearch}: SiteHeaderProps) {
           {NAV_GROUPS.map((group) => (
             <Dropdown key={group.id}>
               <Dropdown.Trigger
-                className="h-9 gap-1 px-3 text-sm"
+                className="inline-flex items-center h-9 gap-1 px-3 text-sm"
                 data-active={groupActive(group) || undefined}
                 {...GHOST_TRIGGER}
               >
@@ -110,6 +113,8 @@ export function SiteHeader({onSearch}: SiteHeaderProps) {
             </Navbar.Item>
           ))}
         </Navbar.Content>
+
+        <Navbar.Spacer />
 
         <Button
           aria-label="Cari di knowledge base"

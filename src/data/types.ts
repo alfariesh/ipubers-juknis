@@ -110,6 +110,8 @@ export interface PhotoExample {
   verdict: PhotoVerdict;
   title: string;
   reason: string;
+  /** Path to the example image under /public. Replace placeholders with real photos. */
+  image: string;
 }
 
 export interface PhotoStandard {

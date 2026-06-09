@@ -1,6 +1,10 @@
-import {ArrowRight, Camera, NodesRight} from "@gravity-ui/icons";
-import {Card} from "@heroui/react";
+"use client";
+
+import {ArrowRight, Camera, ChevronRight, NodesRight} from "@gravity-ui/icons";
+import {Card, Separator} from "@heroui/react";
+import {ItemCard, ItemCardGroup, Widget} from "@heroui-pro/react";
 import Link from "next/link";
+import {Fragment} from "react";
 
 import {LinkButton} from "@/components/link-button";
 import {NAV_GROUPS} from "@/data/navigation";
@@ -11,15 +15,15 @@ export default function HomePage() {
     <div>
       {/* Hero */}
       <section className="from-accent/12 via-background to-background relative overflow-hidden bg-gradient-to-b">
-        <div className="mx-auto w-full max-w-5xl px-4 pt-20 pb-16 text-center sm:px-6">
+        <div className="mx-auto w-full max-w-5xl px-4 pt-14 pb-12 text-center sm:px-6 sm:pt-20 sm:pb-16">
           <span className="border-separator/60 bg-surface text-muted inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium">
             <span className="bg-accent size-1.5 rounded-full" />
             Tahun Anggaran 2026
           </span>
-          <h1 className="text-foreground mt-6 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
+          <h1 className="text-foreground mt-6 text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
             Panduan Penyaluran Pupuk Bersubsidi ke Petani
           </h1>
-          <p className="text-muted mx-auto mt-5 max-w-2xl text-pretty text-lg leading-relaxed">
+          <p className="text-muted mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed sm:text-lg">
             Basis pengetahuan praktis untuk Titik Serah, penyuluh, dan tim verifikasi: SOP i-Pubers,
             standar foto yang benar dan salah, penanganan kendala lapangan, hingga kebijakan dan
             dasar hukumnya.
@@ -39,26 +43,32 @@ export default function HomePage() {
 
       {/* Stat band */}
       <section className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {KPI_STATS.map((stat) => {
             const Icon = stat.icon;
 
             return (
-              <Card key={stat.id} variant="secondary">
-                <Card.Content className="p-5">
-                  <span className="bg-accent/12 text-accent inline-flex size-8 items-center justify-center rounded-lg">
-                    <Icon className="size-4" />
-                  </span>
-                  <div className="text-foreground mt-3 flex items-baseline gap-1 text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl">
+              <Widget key={stat.id}>
+                <Widget.Header className="py-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="bg-accent/12 text-accent inline-flex size-8 shrink-0 items-center justify-center rounded-lg">
+                      <Icon className="size-4" />
+                    </span>
+                    <div className="flex min-w-0 flex-col">
+                      <Widget.Title>{stat.label}</Widget.Title>
+                      {stat.note ? <Widget.Description>{stat.note}</Widget.Description> : null}
+                    </div>
+                  </div>
+                </Widget.Header>
+                <Widget.Content>
+                  <div className="text-foreground flex items-baseline gap-1 text-2xl font-semibold tracking-tight tabular-nums sm:text-3xl">
                     {stat.value}
                     {stat.unit ? (
                       <span className="text-muted text-sm font-medium">{stat.unit}</span>
                     ) : null}
                   </div>
-                  <p className="text-foreground/80 mt-1 text-sm font-medium">{stat.label}</p>
-                  {stat.note ? <p className="text-muted mt-0.5 text-xs">{stat.note}</p> : null}
-                </Card.Content>
-              </Card>
+                </Widget.Content>
+              </Widget>
             );
           })}
         </div>
@@ -72,18 +82,20 @@ export default function HomePage() {
             Tata kelola pupuk bersubsidi 2026 diarahkan untuk memenuhi tujuh ketepatan.
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-7">
           {TUJUH_TEPAT.map((tepat) => {
             const Icon = tepat.icon;
 
             return (
               <Card key={tepat.id} variant="secondary">
-                <Card.Content className="flex flex-col items-center gap-2 p-4 text-center">
-                  <span className="bg-accent/12 text-accent inline-flex size-9 items-center justify-center rounded-xl">
+                <Card.Content className="flex flex-row items-center gap-3 p-3.5 text-left sm:flex-col sm:gap-2 sm:p-4 sm:text-center">
+                  <span className="bg-accent/12 text-accent inline-flex size-9 shrink-0 items-center justify-center rounded-xl">
                     <Icon className="size-5" />
                   </span>
-                  <span className="text-foreground text-sm font-semibold">{tepat.title}</span>
-                  <span className="text-muted text-xs leading-snug">{tepat.description}</span>
+                  <div className="flex min-w-0 flex-col sm:items-center">
+                    <span className="text-foreground text-sm font-semibold">{tepat.title}</span>
+                    <span className="text-muted text-xs leading-snug">{tepat.description}</span>
+                  </div>
                 </Card.Content>
               </Card>
             );
@@ -102,45 +114,42 @@ export default function HomePage() {
             const GroupIcon = group.icon;
 
             return (
-              <Card key={group.id} className={group.highlight ? "ring-accent/30 ring-1" : undefined}>
-                <Card.Header className="gap-3">
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={`inline-flex size-9 items-center justify-center rounded-xl ${
-                        group.highlight
-                          ? "bg-accent/15 text-accent"
-                          : "bg-surface-secondary text-muted"
-                      }`}
-                    >
-                      <GroupIcon className="size-5" />
-                    </span>
-                    <Card.Title className="text-base">{group.label}</Card.Title>
-                  </div>
-                  {group.tagline ? <Card.Description>{group.tagline}</Card.Description> : null}
-                </Card.Header>
-                <Card.Content>
-                  <ul className="flex flex-col">
-                    {group.items.map((item) => (
-                      <li key={item.href}>
-                        <Link
-                          className="text-foreground hover:bg-surface-secondary -mx-2 flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm no-underline"
-                          href={item.href}
-                        >
-                          <span className="flex items-center gap-2">
+              <ItemCardGroup key={group.id} className="overflow-hidden shadow-none">
+                <ItemCardGroup.Header>
+                  <ItemCardGroup.Title>{group.label}</ItemCardGroup.Title>
+                  {group.tagline ? <ItemCardGroup.Description>{group.tagline}</ItemCardGroup.Description> : null}
+                </ItemCardGroup.Header>
+                {group.items.map((item, i) => {
+                  const ItemIcon = item.icon;
+
+                  return (
+                    <Fragment key={item.href}>
+                      {i > 0 && <Separator className="opacity-50" />}
+                      <ItemCard render={(props) => <Link href={item.href} {...props} />}>
+                        <ItemCard.Icon><ItemIcon /></ItemCard.Icon>
+                        <ItemCard.Content className="min-w-0">
+                          <ItemCard.Title>
                             {item.label}
                             {item.badge ? (
-                              <span className="bg-accent/15 text-accent rounded-full px-1.5 py-px text-[10px] font-semibold">
+                              <span className="bg-accent/15 text-accent ml-1.5 rounded-full px-1.5 py-px text-[10px] font-semibold">
                                 {item.badge}
                               </span>
                             ) : null}
-                          </span>
-                          <ArrowRight className="text-muted size-3.5" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </Card.Content>
-              </Card>
+                          </ItemCard.Title>
+                          {item.description ? (
+                            <ItemCard.Description className="overflow-hidden">
+                              <span className="block truncate">{item.description}</span>
+                            </ItemCard.Description>
+                          ) : null}
+                        </ItemCard.Content>
+                        <ItemCard.Action>
+                          <ChevronRight className="text-muted size-4" />
+                        </ItemCard.Action>
+                      </ItemCard>
+                    </Fragment>
+                  );
+                })}
+              </ItemCardGroup>
             );
           })}
         </div>

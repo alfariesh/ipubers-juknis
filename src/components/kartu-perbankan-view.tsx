@@ -52,18 +52,21 @@ export function KartuPerbankanView() {
           Cara memperbarui aplikasi berbeda menurut tipe mesin. Pilih tipe EDC Anda.
         </p>
 
-        <div className="mt-4 overflow-x-auto">
-          <Segment
-            aria-label="Tipe mesin EDC"
-            selectedKey={variantId}
-            onSelectionChange={(key) => setVariantId(String(key))}
-          >
-            {EDC_VARIANTS.map((item) => (
-              <Segment.Item key={item.id} id={item.id}>
-                {item.label}
-              </Segment.Item>
-            ))}
-          </Segment>
+        <div className="relative mt-4">
+          <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+            <Segment
+              aria-label="Tipe mesin EDC"
+              selectedKey={variantId}
+              onSelectionChange={(key) => setVariantId(String(key))}
+            >
+              {EDC_VARIANTS.map((item) => (
+                <Segment.Item key={item.id} id={item.id}>
+                  {item.label}
+                </Segment.Item>
+              ))}
+            </Segment>
+          </div>
+          <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l to-transparent sm:hidden" />
         </div>
 
         <Card className="mt-4" variant="secondary">

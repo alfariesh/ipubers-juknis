@@ -1,8 +1,10 @@
 "use client";
 
 import {Camera} from "@gravity-ui/icons";
-import {Card, Tabs} from "@heroui/react";
+import {Card} from "@heroui/react";
+import {Segment} from "@heroui-pro/react";
 import Link from "next/link";
+import {useState} from "react";
 
 import {ArticleContainer, ArticleHeader} from "@/components/article-page";
 import {Callout} from "@/components/callout";
@@ -12,6 +14,9 @@ import {SOP_IPUBERS_NOTES, SOP_IPUBERS_PETANI, SOP_IPUBERS_TITIK_SERAH} from "@/
 const FLOWS = [SOP_IPUBERS_TITIK_SERAH, SOP_IPUBERS_PETANI];
 
 export function IPubersView() {
+  const [selectedId, setSelectedId] = useState(FLOWS[0].id);
+  const activeFlow = FLOWS.find((f) => f.id === selectedId) ?? FLOWS[0];
+
   return (
     <ArticleContainer>
       <ArticleHeader
@@ -21,25 +26,24 @@ export function IPubersView() {
         title="Penebusan via i-Pubers (KTP)"
       />
 
-      <Tabs>
-        <Tabs.List>
-          {FLOWS.map((flow) => (
-            <Tabs.Tab key={flow.id} id={flow.id}>
-              {flow.title}
-            </Tabs.Tab>
-          ))}
-        </Tabs.List>
+      <Segment
+        aria-label="Pilih alur i-Pubers"
+        selectedKey={selectedId}
+        onSelectionChange={(key) => setSelectedId(String(key))}
+      >
         {FLOWS.map((flow) => (
-          <Tabs.Panel key={flow.id} id={flow.id}>
-            <div className="pt-6">
-              {flow.intro ? (
-                <p className="text-muted mb-6 text-base leading-relaxed">{flow.intro}</p>
-              ) : null}
-              <SopStepper flow={flow} />
-            </div>
-          </Tabs.Panel>
+          <Segment.Item key={flow.id} id={flow.id}>
+            {flow.title}
+          </Segment.Item>
         ))}
-      </Tabs>
+      </Segment>
+
+      <div className="pt-6">
+        {activeFlow.intro ? (
+          <p className="text-muted mb-6 text-base leading-relaxed">{activeFlow.intro}</p>
+        ) : null}
+        <SopStepper flow={activeFlow} />
+      </div>
 
       <Callout className="mt-10" tone="info" title="Foto adalah bukti penebusan">
         <span>

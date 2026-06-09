@@ -51,19 +51,22 @@ export function GlossaryView() {
             onChange={(event) => setQuery(event.target.value)}
           />
         </div>
-        <div className="overflow-x-auto">
-          <Segment
-            aria-label="Kategori istilah"
-            selectedKey={category}
-            onSelectionChange={(key) => setCategory(String(key))}
-          >
-            <Segment.Item id="all">Semua</Segment.Item>
-            {GLOSSARY_CATEGORIES.map((cat) => (
-              <Segment.Item key={cat.id} id={cat.id}>
-                {cat.label}
-              </Segment.Item>
-            ))}
-          </Segment>
+        <div className="relative">
+          <div className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <Segment
+              aria-label="Kategori istilah"
+              selectedKey={category}
+              onSelectionChange={(key) => setCategory(String(key))}
+            >
+              <Segment.Item id="all">Semua</Segment.Item>
+              {GLOSSARY_CATEGORIES.map((cat) => (
+                <Segment.Item key={cat.id} id={cat.id}>
+                  {cat.label}
+                </Segment.Item>
+              ))}
+            </Segment>
+          </div>
+          <div className="from-background pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l to-transparent sm:hidden" />
         </div>
       </div>
 

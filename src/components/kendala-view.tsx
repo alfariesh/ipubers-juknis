@@ -14,7 +14,7 @@ export function KendalaView() {
         eyebrow="Penyaluran ke Petani"
         eyebrowHref="/penyaluran"
         subtitle="Penanganan situasi khusus saat penebusan di Titik Serah — sesuai Pedoman Penyaluran (Kepdirjen 37/2025). Klik tiap kendala untuk melihat langkah dan dokumen yang diperlukan."
-        title="Kendala & Cara Mengatasinya"
+        title="Kendala & Solusi"
       />
 
       <Accordion allowsMultipleExpanded className="flex flex-col gap-3">

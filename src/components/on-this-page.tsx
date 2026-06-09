@@ -40,7 +40,12 @@ export function OnThisPage({sections}: {sections: readonly TocSection[]}) {
   if (sections.length < 2) return null;
 
   return (
-    <div className="hidden lg:block">
+    // FloatingToc ships no positioning of its own — it must live in a positioned
+    // wrapper. Without `fixed` it renders static at the bottom of the article, and
+    // React Aria focusing its trigger after navigation scrolls the page to it
+    // (page lands mid-content). Fixed positioning makes it a real right rail and
+    // prevents the focus-driven scroll jump.
+    <div className="fixed top-1/2 right-6 z-40 hidden -translate-y-1/2 lg:block">
       <FloatingToc placement="right">
         <FloatingToc.Trigger>
           {sections.map((section) => (

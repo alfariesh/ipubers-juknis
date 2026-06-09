@@ -4,7 +4,6 @@ import type {ReactNode} from "react";
 import Link from "next/link";
 
 import {ContentBlock} from "./content-block";
-import {OnThisPage} from "./on-this-page";
 
 export interface ArticleHeaderProps {
   eyebrow?: string;
@@ -55,10 +54,8 @@ export function ArticleContainer({children, width = "prose", className}: Article
   );
 }
 
-/** Renders a data-driven policy/reference article with anchored sections and a floating TOC. */
+/** Renders a data-driven policy/reference article with anchored sections. */
 export function PolicyArticle({page, eyebrow, eyebrowHref}: {page: PolicyPage} & Partial<ArticleHeaderProps>) {
-  const toc = page.sections.map((section) => ({id: section.id, label: section.heading}));
-
   return (
     <ArticleContainer>
       <ArticleHeader
@@ -84,7 +81,6 @@ export function PolicyArticle({page, eyebrow, eyebrowHref}: {page: PolicyPage} &
           </section>
         ))}
       </div>
-      <OnThisPage sections={toc} />
     </ArticleContainer>
   );
 }

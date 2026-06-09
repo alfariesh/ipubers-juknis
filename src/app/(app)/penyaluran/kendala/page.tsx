@@ -3,7 +3,7 @@ import type {Metadata} from "next";
 import {KendalaView} from "@/components/kendala-view";
 
 export const metadata: Metadata = {
-  title: "Kendala & Cara Mengatasinya",
+  title: "Kendala & Solusi",
   description:
     "Penanganan kendala penebusan: beda data KTP, petani meninggal, diwakilkan, KTP hilang, pindah Titik Serah, penggarap, dan blankspot.",
 };

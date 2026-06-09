@@ -3,8 +3,9 @@
 import type {PhotoStandard} from "@/data/types";
 
 import {CircleCheck, CircleXmark} from "@gravity-ui/icons";
-import {Card, Chip, Tabs} from "@heroui/react";
-import {ItemCard, ItemCardGroup} from "@heroui-pro/react";
+import {Card, Chip} from "@heroui/react";
+import {Segment} from "@heroui-pro/react";
+import {useState} from "react";
 
 import {ArticleContainer, ArticleHeader} from "@/components/article-page";
 import {Callout} from "@/components/callout";
@@ -63,6 +64,9 @@ function StandardPanel({standard}: {standard: PhotoStandard}) {
 }
 
 export function PhotoStandardsView() {
+  const [selectedId, setSelectedId] = useState(PHOTO_STANDARDS[0].id);
+  const activeStandard = PHOTO_STANDARDS.find((s) => s.id === selectedId) ?? PHOTO_STANDARDS[0];
+
   return (
     <ArticleContainer width="wide">
       <ArticleHeader
@@ -84,20 +88,18 @@ export function PhotoStandardsView() {
       </Callout>
 
       <div className="mt-10">
-        <Tabs>
-          <Tabs.List>
-            {PHOTO_STANDARDS.map((standard) => (
-              <Tabs.Tab key={standard.id} id={standard.id}>
-                {standard.title}
-              </Tabs.Tab>
-            ))}
-          </Tabs.List>
+        <Segment
+          aria-label="Pilih standar foto"
+          selectedKey={selectedId}
+          onSelectionChange={(key) => setSelectedId(String(key))}
+        >
           {PHOTO_STANDARDS.map((standard) => (
-            <Tabs.Panel key={standard.id} id={standard.id}>
-              <StandardPanel standard={standard} />
-            </Tabs.Panel>
+            <Segment.Item key={standard.id} id={standard.id}>
+              {standard.title}
+            </Segment.Item>
           ))}
-        </Tabs>
+        </Segment>
+        <StandardPanel standard={activeStandard} />
       </div>
 
       <section className="mt-14">
@@ -106,31 +108,35 @@ export function PhotoStandardsView() {
           Praktik baik di lapangan agar foto lebih mudah lolos verifikasi. Bersifat anjuran,
           melengkapi ketentuan resmi di atas.
         </p>
-        <ItemCardGroup className="mt-5" columns={2}>
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {PHOTO_TIPS.map((tip) => {
             const Icon = tip.icon;
             const isDo = tip.tone === "do";
 
             return (
-              <ItemCard key={tip.id} variant="secondary">
-                <ItemCard.Icon
-                  className={isDo ? "text-success bg-success/10" : "text-danger bg-danger/10"}
-                >
-                  <Icon className="size-5" />
-                </ItemCard.Icon>
-                <ItemCard.Content>
-                  <ItemCard.Title className="flex items-center gap-2">
-                    {tip.title}
-                    <Chip color={isDo ? "success" : "danger"} size="sm" variant="soft">
-                      {isDo ? "Lakukan" : "Hindari"}
-                    </Chip>
-                  </ItemCard.Title>
-                  <ItemCard.Description>{tip.body}</ItemCard.Description>
-                </ItemCard.Content>
-              </ItemCard>
+              <Card key={tip.id} variant="secondary">
+                <Card.Content className="flex items-start gap-3 p-4">
+                  <span
+                    className={`mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-xl ${
+                      isDo ? "bg-success/10 text-success" : "bg-danger/10 text-danger"
+                    }`}
+                  >
+                    <Icon className="size-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-foreground font-medium">{tip.title}</span>
+                      <Chip color={isDo ? "success" : "danger"} size="sm" variant="soft">
+                        {isDo ? "Lakukan" : "Hindari"}
+                      </Chip>
+                    </div>
+                    <p className="text-muted mt-1 text-sm leading-relaxed">{tip.body}</p>
+                  </div>
+                </Card.Content>
+              </Card>
             );
           })}
-        </ItemCardGroup>
+        </div>
       </section>
     </ArticleContainer>
   );

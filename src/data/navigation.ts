@@ -28,14 +28,7 @@ export const HOME_ITEM: NavItem = {
   icon: House,
 };
 
-export const STANDALONE_ITEMS: readonly NavItem[] = [
-  {
-    href: "/perubahan-2026",
-    label: "Perubahan 2026",
-    description: "Apa yang berubah pada tata kelola pupuk bersubsidi 2025 → 2026.",
-    icon: ArrowRight,
-  },
-] as const;
+export const STANDALONE_ITEMS: readonly NavItem[] = [] as const;
 
 export const NAV_GROUPS: readonly NavGroup[] = [
   {
@@ -48,32 +41,32 @@ export const NAV_GROUPS: readonly NavGroup[] = [
       {
         href: "/penyaluran",
         label: "Ringkasan Penyaluran",
-        description: "Alur Produsen → Titik Serah → Petani dan prinsip penyaluran tertutup.",
+        description: "Alur Produsen → Titik Serah → Petani.",
         icon: NodesRight,
       },
       {
         href: "/penyaluran/i-pubers",
         label: "Penebusan via i-Pubers (KTP)",
-        description: "SOP aplikasi i-Pubers untuk Titik Serah dan petani.",
+        description: "SOP aplikasi i-Pubers di Titik Serah.",
         icon: Smartphone,
       },
       {
         href: "/penyaluran/standar-foto",
         label: "Standar Foto (Do & Don't)",
-        description: "Contoh foto KTP & petani yang benar dan salah, plus tips praktis.",
+        description: "Contoh foto KTP & petani yang benar/salah.",
         icon: Camera,
         badge: "Penting",
       },
       {
         href: "/penyaluran/kartu-perbankan",
         label: "Penebusan via Kartu Perbankan",
-        description: "SOP mesin EDC dan transaksi Kartu Tani melalui BRILink.",
+        description: "SOP EDC dan transaksi Kartu Tani.",
         icon: CreditCard,
       },
       {
         href: "/penyaluran/kendala",
         label: "Kendala & Solusi",
-        description: "Penanganan beda data, petani meninggal, diwakilkan, blankspot, dll.",
+        description: "Beda data, blankspot, dan kasus lapangan.",
         icon: CircleQuestion,
       },
     ],
@@ -85,39 +78,33 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     icon: Book,
     items: [
       {
-        href: "/kebijakan/pendahuluan",
-        label: "Pendahuluan",
-        description: "Latar belakang, maksud, tujuan, sasaran, dan ruang lingkup.",
-        icon: Book,
-      },
-      {
-        href: "/kebijakan/pengorganisasian",
-        label: "Pengorganisasian",
-        description: "Tugas tingkat pusat, provinsi, dan kabupaten/kota.",
-        icon: Persons,
+        href: "/perubahan-2026",
+        label: "Perubahan 2026",
+        description: "Yang berubah dari tata kelola 2025 → 2026.",
+        icon: ArrowRight,
       },
       {
         href: "/kebijakan/kriteria-penerima",
         label: "Kriteria Penerima",
-        description: "Subsektor, komoditas, luas lahan, dan ketentuan LMDH.",
+        description: "Komoditas, luas lahan, dan ketentuan LMDH.",
         icon: ListCheck,
       },
       {
         href: "/kebijakan/alokasi-het",
         label: "Alokasi & HET",
-        description: "Penetapan alokasi berjenjang, realokasi, dan Harga Eceran Tertinggi.",
+        description: "Alokasi berjenjang, realokasi, dan HET.",
         icon: ScalesBalanced,
       },
       {
         href: "/kebijakan/pelaksanaan",
         label: "Pelaksanaan & Verval",
-        description: "e-RDKK, penebusan, verifikasi-validasi, dan pembayaran subsidi.",
+        description: "e-RDKK, penebusan, dan verval subsidi.",
         icon: FileCheck,
       },
       {
         href: "/kebijakan/monev",
         label: "Monitoring & Evaluasi",
-        description: "Analisis risiko, indikator keberhasilan, dan pengawasan.",
+        description: "Indikator keberhasilan dan pengawasan.",
         icon: ChartColumn,
       },
     ],
@@ -131,31 +118,31 @@ export const NAV_GROUPS: readonly NavGroup[] = [
       {
         href: "/glosarium",
         label: "Glosarium",
-        description: "Daftar istilah dan singkatan penting beserta definisinya.",
+        description: "Istilah dan singkatan beserta definisinya.",
         icon: BookOpen,
       },
       {
         href: "/lampiran",
         label: "Lampiran",
-        description: "Daftar Lampiran 1–11 Juknis pengelolaan pupuk bersubsidi.",
+        description: "Lampiran 1–11 Juknis pupuk bersubsidi.",
         icon: Files,
       },
       {
         href: "/lampiran/e-rdkk",
         label: "Tata Cara e-RDKK",
-        description: "Cara input data e-RDKK dan arti status pengajuan.",
+        description: "Input data e-RDKK dan arti status pengajuan.",
         icon: Database,
       },
       {
         href: "/format-surat",
         label: "Format Surat",
-        description: "Template surat kuasa, ahli waris, beda data, dan blankspot.",
+        description: "Template surat kuasa, ahli waris, dan beda data.",
         icon: FileText,
       },
       {
         href: "/regulasi",
         label: "Dasar Hukum",
-        description: "Kepdirjen 36/2025 & 37/2025 serta regulasi terkait.",
+        description: "Kepdirjen 36/2025 & 37/2025 dan regulasi terkait.",
         icon: ShieldCheck,
       },
     ],
