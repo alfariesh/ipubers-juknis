@@ -1,0 +1,130 @@
+import type {TroubleshootScenario} from "./types";
+
+export const TROUBLESHOOTING: readonly TroubleshootScenario[] = [
+  {
+    id: "perbedaan-data",
+    problem: "Data berbeda dengan KTP",
+    summary: "Perbedaan penulisan nama, NIK, atau tempat/tanggal lahir antara KTP dan e-RDKK.",
+    steps: [
+      "Petani membawa Surat Keterangan dari Kepala Desa/Lurah yang menerangkan perbedaan data, untuk difoto pada aplikasi i-Pubers.",
+      "Petani menandatangani nota penjualan melalui i-Pubers.",
+      "KTP difoto via i-Pubers (geotagging + timestamp).",
+      "Setelah transaksi, petani difoto via i-Pubers (geotagging + timestamp).",
+      "Petani melapor ke penyuluh setempat agar data tahun berikutnya sesuai KTP.",
+    ],
+    requiredDocs: ["Surat Keterangan Perbedaan Data (Kepala Desa/Lurah)"],
+    constraints: ["Surat keterangan dapat dibuat individu atau kolektif dalam satu desa/kelompok."],
+    letterRef: {label: "Format II.1", href: "/format-surat#perbedaan-data"},
+  },
+  {
+    id: "meninggal",
+    problem: "Petani meninggal dunia",
+    summary: "Penebusan diwakili ahli waris yang terdaftar.",
+    steps: [
+      "Ahli waris menunjukkan Surat Keterangan Meninggal/Akta Kematian petani (terdaftar di e-RDKK) untuk difoto di i-Pubers.",
+      "Ahli waris menunjukkan Surat Keterangan Ahli Waris yang diketahui aparat desa/kelurahan untuk difoto di i-Pubers.",
+      "Ahli waris menandatangani nota melalui i-Pubers.",
+      "KTP ahli waris difoto via i-Pubers (geotagging + timestamp).",
+      "Setelah transaksi, ahli waris difoto via i-Pubers.",
+      "Ahli waris melapor ke penyuluh agar didaftarkan sebagai penerima tahun berikutnya.",
+    ],
+    requiredDocs: ["Surat Keterangan Meninggal / Akta Kematian", "Surat Keterangan Ahli Waris"],
+    letterRef: {label: "Format II.2", href: "/format-surat#ahli-waris"},
+  },
+  {
+    id: "meninggal-belum-ditandai",
+    problem: "Meninggal, tapi belum ditandai meninggal di sistem",
+    summary: "Tipe penebusan: Individu (diwakilkan keluarga); unggah dokumen pada menu khusus.",
+    steps: [
+      "Ahli waris menunjukkan Surat Keterangan Meninggal/Akta Kematian, diunggah pada menu Foto KTP Petani Terdaftar.",
+      "Ahli waris menunjukkan Surat Keterangan Ahli Waris, diunggah pada menu Foto Kartu Keluarga.",
+      "KTP ahli waris difoto via i-Pubers, diunggah pada menu Foto KTP Perwakilan.",
+      "Ahli waris difoto via i-Pubers, diunggah pada menu Foto Diri Perwakilan.",
+      "Ahli waris menandatangani nota, diunggah pada menu Tandatangan Perwakilan.",
+    ],
+    requiredDocs: ["Surat Keterangan Meninggal / Akta Kematian", "Surat Keterangan Ahli Waris"],
+    letterRef: {label: "Format II.2", href: "/format-surat#ahli-waris"},
+  },
+  {
+    id: "ditandai-meninggal",
+    problem: "Masih hidup, tapi sudah ditandai meninggal",
+    summary: "Tipe penebusan: Individu (tidak diwakilkan keluarga).",
+    steps: [
+      "Petani menunjukkan Surat Keterangan Masih Hidup dari aparat desa, diunggah pada menu Foto Keterangan Ahli Waris dan menu Akta Kematian.",
+      "KTP petani difoto via i-Pubers, diunggah pada menu Foto KTP Perwakilan.",
+      "Petani difoto via i-Pubers, diunggah pada menu Foto Ahli Waris.",
+      "Petani menandatangani nota, diunggah pada menu Tandatangan Ahli Waris.",
+    ],
+    requiredDocs: ["Surat Keterangan Masih Hidup"],
+    letterRef: {label: "Format II.3", href: "/format-surat#masih-hidup"},
+  },
+  {
+    id: "ktp-hilang",
+    problem: "KTP petani hilang",
+    summary: "Gunakan dokumen pengganti sementara hingga KTP baru terbit.",
+    steps: [
+      "Petani melapor ke Kantor Kepolisian Sektor (Polsek) setempat untuk meminta Surat Keterangan Kehilangan Barang berupa KTP.",
+      "Petani mengajukan pembuatan KTP baru ke Kantor Camat/Disdukcapil. Akan diberikan Surat Keterangan e-KTP Sementara / Biodata WNI / KTP Digital sebagai syarat transaksi sebelum KTP baru terbit.",
+    ],
+    requiredDocs: [
+      "Surat Keterangan Kehilangan (Polsek)",
+      "Surat Keterangan e-KTP Sementara / Biodata WNI / KTP Digital",
+    ],
+  },
+  {
+    id: "pindah-titik-serah",
+    problem: "Petani pindah Titik Serah",
+    summary: "Penebusan mengikuti perubahan Pengecer Resmi pada i-Pubers.",
+    steps: [
+      "Pastikan perubahan Pengecer Resmi sudah tercatat di i-Pubers; dapat dikonfirmasi ke Titik Serah atau penyuluh setempat.",
+      "Setelah perpindahan tercatat dalam sistem, petani dapat menebus di Pengecer Resmi yang baru.",
+    ],
+  },
+  {
+    id: "diwakilkan",
+    problem: "Penebusan diwakilkan",
+    summary: "Karena usia lanjut, kesehatan, atau transportasi — diwakilkan keluarga atau kelompok.",
+    steps: [
+      "Diwakilkan anggota keluarga: bawa KTP petani terdaftar (asli/fotokopi), KTP asli anggota keluarga yang mewakili, dan fotokopi Kartu Keluarga; semua difoto via i-Pubers. Bila sudah beda KK, gunakan KK yang mewakili selama masih satu hubungan keluarga.",
+      "Diwakilkan ketua/pengurus/anggota kelompok: bawa Surat Kuasa (Format II.4) dengan lampiran fotokopi KTP pemberi kuasa.",
+      "Penerima kuasa/anggota keluarga menandatangani nota via i-Pubers, lalu difoto via i-Pubers (geotagging + timestamp).",
+    ],
+    requiredDocs: [
+      "KTP petani terdaftar",
+      "KTP yang mewakili",
+      "Fotokopi Kartu Keluarga (keluarga) atau Surat Kuasa (kelompok)",
+    ],
+    constraints: [
+      "Surat kuasa berlaku untuk 1 kali transaksi, maksimal 30 hari kalender.",
+      "Satu surat kuasa berkelompok maksimal 30 NIK; jika lebih, hanya nomor urut 1–30 yang diakui.",
+      "Surat kuasa ditandatangani di atas materai oleh salah satu pemberi kuasa.",
+    ],
+    letterRef: {label: "Format II.4", href: "/format-surat#surat-kuasa"},
+  },
+  {
+    id: "perubahan-penggarap",
+    problem: "Perubahan penggarap",
+    summary: "Penggarap baru menebus menggantikan penggarap/pemilik sebelumnya.",
+    steps: [
+      "Penggarap baru menunjukkan Surat Kuasa Pembelian dari petani terdaftar (Format II.5) untuk difoto pada i-Pubers.",
+      "Penggarap baru menandatangani nota melalui i-Pubers.",
+      "KTP penggarap baru difoto via i-Pubers (geotagging + timestamp).",
+      "Setelah transaksi, penggarap baru difoto via i-Pubers.",
+      "Lapor ke penyuluh agar terdaftar pada e-RDKK tahun berikutnya menggantikan penggarap sebelumnya.",
+    ],
+    requiredDocs: ["Surat Kuasa Pembelian kepada Penggarap"],
+    letterRef: {label: "Format II.5", href: "/format-surat#kuasa-penggarap"},
+  },
+  {
+    id: "blankspot",
+    problem: "Titik Serah di blankspot area",
+    summary: "Tidak terjangkau sinyal — penyaluran via KTP, dilaporkan i-Pubers mode offline.",
+    steps: [
+      "Titik Serah membuat Surat Pernyataan blankspot (Format II.6) yang diketahui pejabat berwenang Dinas Kominfo Kabupaten/Kota.",
+      "Surat di-upload pada aplikasi i-Pubers dan dapat diakses Kementerian Pertanian.",
+      "Input pelaporan transaksi dilakukan pada i-Pubers mode offline; data dikirim ke Dashboard Kementan maksimal tanggal 1 bulan berikutnya.",
+    ],
+    requiredDocs: ["Surat Pernyataan Titik Serah Blankspot"],
+    letterRef: {label: "Format II.6", href: "/format-surat#blankspot"},
+  },
+];
