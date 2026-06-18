@@ -5,12 +5,11 @@ import type {NavGroup} from "../data/types";
 import {ChevronDown, Magnifier} from "@gravity-ui/icons";
 import {Button, Dropdown, Kbd} from "@heroui/react";
 import {Navbar} from "@heroui-pro/react";
+import Image from "next/image";
 import Link from "next/link";
 import {usePathname, useRouter} from "next/navigation";
 
 import {HOME_ITEM, NAV_GROUPS, resolveRoute, STANDALONE_ITEMS} from "../data/navigation";
-
-import {BrandMark} from "./brand-mark";
 
 export interface SiteHeaderProps {
   onSearch: () => void;
@@ -35,19 +34,23 @@ export function SiteHeader({onSearch}: SiteHeaderProps) {
 
   return (
     <Navbar
+      // Width + gutter are pinned to the wide site shell in globals.css
+      // (.navbar__header) on every route, matching the footer.
       className="border-separator/60 bg-background border-b"
-      maxWidth="xl"
       navigate={navigate}
       position="sticky"
     >
       <Navbar.Header>
         <Navbar.Brand>
-          <Link className="flex items-center gap-2.5 no-underline" href="/">
-            <BrandMark />
-            <span className="flex flex-col leading-none">
-              <span className="text-foreground text-sm font-semibold">Puber 2026</span>
-              <span className="text-muted text-[11px]">Panduan Pupuk Bersubsidi</span>
-            </span>
+          <Link className="no-underline" href="/">
+            <Image
+              alt="iPubers"
+              className="h-8 w-auto"
+              height={32}
+              src="/iPubers Logo.svg"
+              unoptimized
+              width={104}
+            />
           </Link>
         </Navbar.Brand>
 

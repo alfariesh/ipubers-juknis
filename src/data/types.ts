@@ -34,6 +34,8 @@ export interface KpiStat {
   note?: string;
   icon: IconType;
   trend?: {value: string; direction: "up" | "down" | "neutral"};
+  chips?: readonly {label: string; color: "default" | "accent" | "success" | "warning" | "danger"}[];
+  avatarGroup?: readonly {name: string; src?: string}[];
 }
 
 /** One of the "7 Tepat" principles. */

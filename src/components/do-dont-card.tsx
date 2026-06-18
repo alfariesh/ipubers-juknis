@@ -11,7 +11,7 @@ export function DoDontCard({example}: {example: PhotoExample}) {
 
   return (
     <Widget
-      className={`ring-1 ${isBenar ? "bg-success/10 ring-success/20" : "bg-danger/10 ring-danger/20"}`}
+      className={`ring-0 ${isBenar ? "bg-success/10" : "bg-danger/10"}`}
     >
       {/* Header (colored): chip → title → description */}
       <Widget.Header>

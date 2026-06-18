@@ -37,7 +37,7 @@ export default function Page() {
   );
 
   return (
-    <ArticleContainer width="wide">
+    <ArticleContainer>
       <ArticleHeader
         subtitle="Penyaluran pupuk bersubsidi dilaksanakan secara tertutup: dari Produsen, melalui Pelaku Usaha Distribusi, sampai ke Titik Serah sebagai penyalur resmi kepada petani yang terdaftar di e-RDKK."
         title="Penyaluran Pupuk Bersubsidi ke Petani"

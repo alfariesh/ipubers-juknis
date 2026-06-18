@@ -19,6 +19,12 @@ export const KPI_STATS: readonly KpiStat[] = [
     unit: "juta ton",
     note: "Sektor pertanian (Rakortas 2 Des 2025)",
     icon: Sack,
+    chips: [
+      {label: "Urea N46%", color: "accent"},
+      {label: "NPK", color: "success"},
+      {label: "Organik", color: "warning"},
+      {label: "NP FK", color: "default"},
+    ],
   },
   {
     id: "nik",
@@ -27,13 +33,24 @@ export const KPI_STATS: readonly KpiStat[] = [
     unit: "juta",
     note: "Hasil pendataan eRDKK 2025",
     icon: Persons,
+    avatarGroup: [
+      {name: "Budi Santoso", src: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg"},
+      {name: "Siti Rahayu", src: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg"},
+      {name: "Ahmad Fauzi", src: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/orange.jpg"},
+      {name: "Dewi Lestari", src: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/purple.jpg"},
+    ],
   },
-{
+  {
     id: "komoditas",
     label: "Komoditas penerima",
     value: "9",
     note: "Pangan, hortikultura, perkebunan",
     icon: Sun,
+    chips: [
+      {label: "Padi", color: "success"},
+      {label: "Jagung", color: "warning"},
+      {label: "Kedelai", color: "default"},
+    ],
   },
 ];
 

@@ -15,7 +15,6 @@ import {
   House,
   ListCheck,
   NodesRight,
-  Persons,
   ScalesBalanced,
   ShieldCheck,
   Smartphone,

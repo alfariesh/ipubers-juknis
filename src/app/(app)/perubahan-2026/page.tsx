@@ -58,7 +58,7 @@ const STATS = [
 
 export default function Page() {
   return (
-    <ArticleContainer width="wide">
+    <ArticleContainer>
       <ArticleHeader
         eyebrow="Mulai"
         subtitle="Ringkasan perubahan tata kelola pupuk bersubsidi menuju Tahun Anggaran 2026 — dari pola penyaluran hingga harga dan komoditas penerima."

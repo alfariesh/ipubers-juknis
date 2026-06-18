@@ -3,6 +3,7 @@ import type {ReactNode} from "react";
 
 import Link from "next/link";
 
+import {Container} from "./container";
 import {ContentBlock} from "./content-block";
 
 export interface ArticleHeaderProps {
@@ -45,12 +46,10 @@ export interface ArticleContainerProps {
 }
 
 export function ArticleContainer({children, width = "prose", className}: ArticleContainerProps) {
-  const max = width === "wide" ? "max-w-5xl" : "max-w-3xl";
-
   return (
-    <div className={`mx-auto w-full ${max} px-4 pt-12 pb-8 sm:px-6 ${className ?? ""}`}>
+    <Container className={`pt-12 pb-8 ${className ?? ""}`} width={width}>
       {children}
-    </div>
+    </Container>
   );
 }
 

@@ -10,3 +10,30 @@
 body {
   background-color: var(--background);
 }
+
+/*
+ * Pin the HeroUI navbar header to the wide site-shell width + responsive gutter,
+ * same as the footer. The header keeps this width on every route; only the page
+ * content narrows to the prose measure on inner pages.
+ * Keep in sync with `Container` (wide = max-w-6xl = 72rem, px-4 sm:px-6).
+ */
+.navbar__header {
+  max-width: 72rem;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .navbar__header {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Logo marquee — the track holds two copies; -50% scrolls exactly one set. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

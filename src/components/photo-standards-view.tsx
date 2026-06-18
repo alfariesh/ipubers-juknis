@@ -68,7 +68,7 @@ export function PhotoStandardsView() {
   const activeStandard = PHOTO_STANDARDS.find((s) => s.id === selectedId) ?? PHOTO_STANDARDS[0];
 
   return (
-    <ArticleContainer width="wide">
+    <ArticleContainer>
       <ArticleHeader
         eyebrow="Penyaluran ke Petani"
         eyebrowHref="/penyaluran"

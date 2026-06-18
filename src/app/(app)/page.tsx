@@ -1,12 +1,14 @@
 "use client";
 
 import {ArrowRight, Camera, ChevronRight, NodesRight} from "@gravity-ui/icons";
-import {Card, Separator} from "@heroui/react";
+import {Avatar, Card, Chip, Separator} from "@heroui/react";
 import {ItemCard, ItemCardGroup, Widget} from "@heroui-pro/react";
 import Link from "next/link";
-import {Fragment} from "react";
+import {Fragment, type AnchorHTMLAttributes} from "react";
 
+import {Container} from "@/components/container";
 import {LinkButton} from "@/components/link-button";
+import {LogoMarquee} from "@/components/logo-marquee";
 import {NAV_GROUPS} from "@/data/navigation";
 import {KPI_STATS, TUJUH_TEPAT} from "@/data/stats";
 
@@ -15,7 +17,7 @@ export default function HomePage() {
     <div>
       {/* Hero */}
       <section className="from-accent/12 via-background to-background relative overflow-hidden bg-gradient-to-b">
-        <div className="mx-auto w-full max-w-5xl px-4 pt-14 pb-12 text-center sm:px-6 sm:pt-20 sm:pb-16">
+        <Container className="pt-14 pb-12 text-center sm:pt-20 sm:pb-16">
           <span className="border-separator/60 bg-surface text-muted inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium">
             <span className="bg-accent size-1.5 rounded-full" />
             Tahun Anggaran 2026
@@ -38,11 +40,12 @@ export default function HomePage() {
               <ArrowRight className="size-4" />
             </LinkButton>
           </div>
-        </div>
+        </Container>
       </section>
 
+      <div className="flex flex-col gap-12 py-12">
       {/* Stat band */}
-      <section className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <Container as="section">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {KPI_STATS.map((stat) => {
             const Icon = stat.icon;
@@ -67,15 +70,39 @@ export default function HomePage() {
                       <span className="text-muted text-sm font-medium">{stat.unit}</span>
                     ) : null}
                   </div>
+                  {stat.chips ? (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {stat.chips.map((chip) => (
+                        <Chip key={chip.label} color={chip.color} size="sm" variant="soft">
+                          {chip.label}
+                        </Chip>
+                      ))}
+                    </div>
+                  ) : null}
+                  {stat.avatarGroup ? (
+                    <div className="mt-3 flex -space-x-2">
+                      {stat.avatarGroup.map((user) => (
+                        <Avatar key={user.name} className="ring-background size-7 ring-2">
+                          {user.src ? <Avatar.Image alt={user.name} src={user.src} /> : null}
+                          <Avatar.Fallback className="text-[10px]">
+                            {user.name.split(" ").map((n) => n[0]).join("")}
+                          </Avatar.Fallback>
+                        </Avatar>
+                      ))}
+                      <Avatar className="ring-background size-7 ring-2">
+                        <Avatar.Fallback className="text-[10px]">+jt</Avatar.Fallback>
+                      </Avatar>
+                    </div>
+                  ) : null}
                 </Widget.Content>
               </Widget>
             );
           })}
         </div>
-      </section>
+      </Container>
 
       {/* 7 Tepat */}
-      <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
+      <Container as="section">
         <div className="mb-6 text-center">
           <h2 className="text-foreground text-2xl font-semibold tracking-tight">Prinsip 7 Tepat</h2>
           <p className="text-muted mt-2 text-base">
@@ -101,20 +128,18 @@ export default function HomePage() {
             );
           })}
         </div>
-      </section>
+      </Container>
 
       {/* Section hub */}
-      <section className="mx-auto w-full max-w-6xl px-4 py-4 sm:px-6">
+      <Container as="section">
         <div className="mb-6">
           <h2 className="text-foreground text-2xl font-semibold tracking-tight">Jelajahi Panduan</h2>
           <p className="text-muted mt-2 text-base">Semua topik, dikelompokkan agar mudah ditemukan.</p>
         </div>
         <div className="grid gap-5 lg:grid-cols-3">
           {NAV_GROUPS.map((group) => {
-            const GroupIcon = group.icon;
-
             return (
-              <ItemCardGroup key={group.id} className="overflow-hidden shadow-none">
+              <ItemCardGroup key={group.id} className="overflow-hidden shadow-none bg-surface/70">
                 <ItemCardGroup.Header>
                   <ItemCardGroup.Title>{group.label}</ItemCardGroup.Title>
                   {group.tagline ? <ItemCardGroup.Description>{group.tagline}</ItemCardGroup.Description> : null}
@@ -125,7 +150,14 @@ export default function HomePage() {
                   return (
                     <Fragment key={item.href}>
                       {i > 0 && <Separator className="opacity-50" />}
-                      <ItemCard render={(props) => <Link href={item.href} {...props} />}>
+                      <ItemCard
+                        render={(props) => (
+                          <Link
+                            href={item.href}
+                            {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)}
+                          />
+                        )}
+                      >
                         <ItemCard.Icon><ItemIcon /></ItemCard.Icon>
                         <ItemCard.Content className="min-w-0">
                           <ItemCard.Title>
@@ -153,11 +185,16 @@ export default function HomePage() {
             );
           })}
         </div>
-      </section>
+      </Container>
+
+      {/* Partner / institution logos */}
+      <Container as="section">
+        <LogoMarquee />
+      </Container>
 
       {/* Centerpiece teaser */}
-      <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-        <Card className="bg-surface-secondary/50 overflow-hidden">
+      <Container as="section">
+        <Card className="bg-surface/70 overflow-hidden shadow-none">
           <div className="grid items-center gap-6 p-6 sm:p-8 lg:grid-cols-[1.3fr_1fr]">
             <div>
               <span className="text-accent flex items-center gap-2 text-sm font-medium">
@@ -191,7 +228,8 @@ export default function HomePage() {
             </div>
           </div>
         </Card>
-      </section>
+      </Container>
+      </div>
     </div>
   );
 }
